@@ -16,7 +16,6 @@
     <Folder Include="src\DAO\" />
     <Folder Include="docs\" />
     <Folder Include="src\Forms\" />
-    <Folder Include="src\Model\" />
   </ItemGroup>
 
 </Project>

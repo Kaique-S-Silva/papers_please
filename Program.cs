@@ -1,3 +1,5 @@
+using papers_please.src.Conexao;
+
 namespace papers_please
 {
     internal static class Program
@@ -8,9 +10,14 @@ namespace papers_please
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
+
+            var connectionSuccessful = DBConnection.TestConnection(out string errorMessage);
+            if (!connectionSuccessful)
+            {
+                MessageBox.Show(errorMessage, "Erro de conexão", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             Application.Run(new Form1());
         }
     }
