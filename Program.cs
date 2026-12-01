@@ -1,4 +1,5 @@
-using papers_please.src.Conexao;
+﻿using papers_please.src.Conexao;
+using papers_please.src.Forms;
 
 namespace papers_please
 {
@@ -15,10 +16,17 @@ namespace papers_please
             var connectionSuccessful = DBConnection.TestConnection(out string errorMessage);
             if (!connectionSuccessful)
             {
-                MessageBox.Show(errorMessage, "Erro de conex�o", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(errorMessage, "Erro de conexão", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            Application.Run(new Form1());
+
+            using (var login = new FrmLogin())
+            {
+                if (login.ShowDialog() != DialogResult.OK)
+                    return;            // fechou o login: encerra o programa
+            }
+
+            Application.Run(new FrmPrincipal());
         }
     }
 }

@@ -11,8 +11,12 @@ namespace papers_please.src.DAO
     /// </summary>
     public class ProductDAO
     {
+        // category_name vem por subconsulta (e não JOIN) para que os WHERE abaixo,
+        // como "name LIKE" e "is_active", continuem se referindo só à tabela products.
         private const string BaseSql = @"SELECT product_id, category_id, bar_code, name, description, brand,
-                                       cost_price, sale_price, unit, is_active
+                                       cost_price, sale_price, unit, is_active,
+                                       (SELECT c.name FROM categories c
+                                         WHERE c.category_id = products.category_id) AS category_name
                                 FROM products";
 
         /// <summary>
@@ -24,6 +28,7 @@ namespace papers_please.src.DAO
             {
                 ProductId = reader.GetInt32("product_id"),
                 CategoryId = reader.GetInt32("category_id"),
+                CategoryName = reader.GetStringOrNull("category_name"),
                 BarCode = reader.GetStringOrNull("bar_code"),
                 Name = reader.GetString("name"),
                 Description = reader.GetStringOrNull("description"),

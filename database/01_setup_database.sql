@@ -229,3 +229,8 @@ CREATE TABLE IF NOT EXISTS inventory_movements (
     CONSTRAINT fk_inventory_movements_purchase_order
         FOREIGN KEY (purchase_order_id) REFERENCES purchase_orders(purchase_order_id)
 );
+
+-- Criação de usuário para uso do projeto.
+-- Nunca libere a senha root para o projeto, crie um usuário específico para o mesmo, como no caso abaixo
+CREATE USER 'papelaria'@'localhost' IDENTIFIED BY '1234';
+GRANT ALL PRIVILEGES ON papers_please.* TO 'papelaria'@'localhost';

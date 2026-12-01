@@ -79,6 +79,18 @@ namespace papers_please.src.DAO
         }
 
         /// <summary>
+        /// Pesquisa usuários pelo nome, login ou e-mail (busca parcial).
+        /// Se includeInactive for false, retorna apenas os ativos.
+        /// </summary>
+        public List<User> SearchUsers(string? text, bool includeInactive = true)
+        {
+            string sql = BaseSql + " WHERE (full_name LIKE @text OR username LIKE @text OR email LIKE @text)";
+            sql += includeInactive ? "" : " AND is_active = TRUE";
+            sql += " ORDER BY full_name ASC";
+            return Query(sql, cmd => cmd.Parameters.AddWithValue("@text", $"%{text?.Trim()}%"));
+        }
+
+        /// <summary>
         /// Retorna um usuário específico pelo seu ID. Retorna null se o usuário não for encontrado.
         /// </summary>
         public User? GetUserById(int userId)

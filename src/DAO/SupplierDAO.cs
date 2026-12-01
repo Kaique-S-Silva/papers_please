@@ -84,12 +84,15 @@ namespace papers_please.src.DAO
 
         /// <summary>
         /// Pesquisa fornecedores pela razão social, nome fantasia ou CNPJ (busca parcial).
+        /// Se includeInactive for false, retorna apenas os ativos.
         /// </summary>
-        public List<Supplier> SearchSuppliers(string text)
+        public List<Supplier> SearchSuppliers(string? text, bool includeInactive = true)
         {
-            const string sql = BaseSql + @" WHERE legal_name LIKE @text OR trade_name LIKE @text OR cnpj LIKE @text
-                                ORDER BY legal_name ASC";
-            return Query(sql, cmd => cmd.Parameters.AddWithValue("@text", "%" + text + "%"));
+            // Os parênteses garantem que o filtro de ativos valha para todas as condições do OR.
+            string sql = BaseSql + " WHERE (legal_name LIKE @text OR trade_name LIKE @text OR cnpj LIKE @text)";
+            sql += includeInactive ? "" : " AND is_active = TRUE";
+            sql += " ORDER BY legal_name ASC";
+            return Query(sql, cmd => cmd.Parameters.AddWithValue("@text", $"%{text?.Trim()}%"));
         }
 
         /// <summary>

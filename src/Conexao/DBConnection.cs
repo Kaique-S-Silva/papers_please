@@ -4,7 +4,7 @@ namespace papers_please.src.Conexao
 {
     internal class DBConnection
     {
-        private const string ConnectionString = "server=localhost;database=papers_please;user=SEU_USER;password=SUA_SENHA;SslMode=Disabled;AllowPublicKeyRetrieval=true";
+        private const string ConnectionString = "server=localhost;port=3308;database=papers_please;user=papelaria;password=1234;SslMode=Disabled;AllowPublicKeyRetrieval=true";
         public static MySqlConnection GetConnection()
         {
             return new MySqlConnection(ConnectionString);

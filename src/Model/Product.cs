@@ -15,5 +15,8 @@
         public decimal SalePrice { get; set; }
         public string Unit { get; set; } = "UN";
         public bool IsActive { get; set; } = true;
+
+        /// <summary>Nome da categoria (somente leitura, vem da consulta; não é gravado).</summary>
+        public string? CategoryName { get; set; }
     }
 }

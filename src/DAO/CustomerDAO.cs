@@ -86,12 +86,15 @@ namespace papers_please.src.DAO
 
         /// <summary>
         /// Pesquisa clientes pelo nome ou CPF (busca parcial).
+        /// Se includeInactive for false, retorna apenas os ativos.
         /// </summary>
-        public List<Customer> SearchCustomers(string text)
+        public List<Customer> SearchCustomers(string? text, bool includeInactive = true)
         {
-            const string sql = BaseSql + @" WHERE full_name LIKE @text OR cpf LIKE @text
-                                ORDER BY full_name ASC";
-            return Query(sql, cmd => cmd.Parameters.AddWithValue("@text", "%" + text + "%"));
+            // Os parênteses garantem que o filtro de ativos valha para as duas condições do OR.
+            string sql = BaseSql + " WHERE (full_name LIKE @text OR cpf LIKE @text)";
+            sql += includeInactive ? "" : " AND is_active = TRUE";
+            sql += " ORDER BY full_name ASC";
+            return Query(sql, cmd => cmd.Parameters.AddWithValue("@text", $"%{text?.Trim()}%"));
         }
 
         /// <summary>

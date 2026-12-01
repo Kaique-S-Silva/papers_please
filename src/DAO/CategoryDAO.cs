@@ -71,6 +71,18 @@ namespace papers_please.src.DAO
         }
 
         /// <summary>
+        /// Pesquisa categorias cujo nome contenha o texto informado.
+        /// Se includeInactive for false, retorna apenas as ativas.
+        /// </summary>
+        public List<Category> SearchCategories(string? term, bool includeInactive)
+        {
+            string sql = BaseSql + " WHERE name LIKE @term";
+            sql += includeInactive ? "" : " AND is_active = TRUE";
+            sql += " ORDER BY name ASC";
+            return Query(sql, cmd => cmd.Parameters.AddWithValue("@term", $"%{term?.Trim()}%"));
+        }
+
+        /// <summary>
         /// Retorna uma categoria específica pelo seu ID. Retorna null se a categoria não for encontrada.
         /// </summary>
         public Category? GetCategoryById(int categoryId)
