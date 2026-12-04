@@ -10,7 +10,11 @@ namespace papers_please.src.DAO
     /// </summary>
     public class SupplierProductDAO
     {
-        private const string BaseSql = @"SELECT supplier_id, product_id, supplier_code, cost_price, delivery_days
+        // product_name vem por subconsulta (e não JOIN) para os WHERE abaixo continuarem
+        // se referindo só à tabela supplier_products, como no ProductDAO.
+        private const string BaseSql = @"SELECT supplier_id, product_id, supplier_code, cost_price, delivery_days,
+                                       (SELECT p.name FROM products p
+                                         WHERE p.product_id = supplier_products.product_id) AS product_name
                                 FROM supplier_products";
 
         /// <summary>
@@ -24,7 +28,8 @@ namespace papers_please.src.DAO
                 ProductId = reader.GetInt32("product_id"),
                 SupplierCode = reader.GetStringOrNull("supplier_code"),
                 CostPrice = reader.GetDecimalOrNull("cost_price"),
-                DeliveryDays = reader.GetInt32OrNull("delivery_days")
+                DeliveryDays = reader.GetInt32OrNull("delivery_days"),
+                ProductName = reader.GetStringOrNull("product_name")
             };
         }
 
@@ -51,11 +56,11 @@ namespace papers_please.src.DAO
         }
 
         /// <summary>
-        /// Retorna os produtos fornecidos por um fornecedor.
+        /// Retorna os produtos fornecidos por um fornecedor, em ordem alfabética.
         /// </summary>
         public List<SupplierProduct> GetBySupplier(int supplierId)
         {
-            const string sql = BaseSql + " WHERE supplier_id = @supplierId";
+            const string sql = BaseSql + " WHERE supplier_id = @supplierId ORDER BY product_name ASC";
             return Query(sql, cmd => cmd.Parameters.AddWithValue("@supplierId", supplierId));
         }
 

@@ -99,5 +99,74 @@ namespace papers_please.src.Forms
 
         private static bool TemTag(Control controle, string tag) =>
             string.Equals(controle.Tag as string, tag, StringComparison.OrdinalIgnoreCase);
+
+        #region Ajudantes de validação e campos (usados por todas as telas)
+
+        /// <summary>
+        /// Valida um campo obrigatório. Se estiver vazio, avisa, coloca o foco nele e retorna false.
+        /// </summary>
+        protected static bool ValidarObrigatorio(TextBox campo, string nomeDoCampo)
+        {
+            if (!string.IsNullOrWhiteSpace(campo.Text))
+                return true;
+
+            Mensagens.Aviso($"O campo \"{nomeDoCampo}\" é obrigatório.");
+            campo.Focus();
+            return false;
+        }
+
+        /// <summary>
+        /// Valida um ComboBox obrigatório. Se nada estiver selecionado, avisa, coloca o foco nele e retorna false.
+        /// </summary>
+        protected static bool ValidarSelecao(ComboBox campo, string nomeDoCampo)
+        {
+            if (campo.SelectedIndex >= 0)
+                return true;
+
+            Mensagens.Aviso($"Selecione um valor no campo \"{nomeDoCampo}\".");
+            campo.Focus();
+            return false;
+        }
+
+        /// <summary>
+        /// Deixa o ComboBox sem nada selecionado.
+        /// </summary>
+        /// <remarks>
+        /// Em ComboBox com DataSource, depois que o usuário escolhe um item, o primeiro
+        /// SelectedIndex = -1 volta sozinho para o primeiro item (comportamento conhecido do WinForms).
+        /// Atribuir -1 duas vezes resolve.
+        /// </remarks>
+        protected static void LimparSelecao(ComboBox campo)
+        {
+            campo.SelectedIndex = -1;
+            campo.SelectedIndex = -1;
+        }
+
+        /// <summary>
+        /// Mostra um aviso, coloca o foco no campo e retorna false.
+        /// Atalho para validações próprias: <c>if (...) return Invalido(txtCpf, "CPF inválido.");</c>
+        /// </summary>
+        protected static bool Invalido(Control campo, string mensagem)
+        {
+            Mensagens.Aviso(mensagem);
+            campo.Focus();
+            return false;
+        }
+
+        /// <summary>Retorna o texto sem espaços nas pontas, ou null se estiver vazio (para colunas que aceitam NULL).</summary>
+        protected static string? TextoOuNulo(TextBox campo) =>
+            string.IsNullOrWhiteSpace(campo.Text) ? null : campo.Text.Trim();
+
+        /// <summary>
+        /// Retorna só os dígitos do campo, ou null se não houver nenhum.
+        /// Para CPF, CNPJ e CEP, que são gravados sem pontuação. Ex.: "123.456.789-01" → "12345678901".
+        /// </summary>
+        protected static string? DigitosOuNulo(TextBox campo)
+        {
+            string digitos = Validador.SomenteDigitos(campo.Text);
+            return digitos.Length == 0 ? null : digitos;
+        }
+
+        #endregion
     }
 }

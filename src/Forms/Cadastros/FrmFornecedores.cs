@@ -102,5 +102,21 @@ namespace papers_please.src.Forms.Cadastros
 
         protected override string DescreverRegistro(object registro) =>
             $"o fornecedor \"{((Supplier)registro).LegalName}\"";
+
+        /// <summary>"Produtos..." só faz sentido para um fornecedor já gravado (precisa do ID).</summary>
+        protected override void AtualizarBotoes()
+        {
+            base.AtualizarBotoes();
+            btnProdutos.Enabled = !ModoInclusao;
+        }
+
+        private void btnProdutos_Click(object? sender, EventArgs e)
+        {
+            if (RegistroSelecionado is not Supplier fornecedor)
+                return;
+
+            using var tela = new FrmProdutosFornecedor(fornecedor);
+            tela.ShowDialog(this);
+        }
     }
 }

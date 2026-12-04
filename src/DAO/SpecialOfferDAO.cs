@@ -60,6 +60,18 @@ namespace papers_please.src.DAO
         }
 
         /// <summary>
+        /// Pesquisa promoções pelo nome ou descrição (usado pela tela de cadastro).
+        /// </summary>
+        public List<SpecialOffer> SearchSpecialOffers(string? text, bool includeInactive = true)
+        {
+            // Os parênteses garantem que o filtro de ativos valha para todas as condições do OR.
+            string sql = BaseSql + " WHERE (name LIKE @text OR description LIKE @text)";
+            sql += includeInactive ? "" : " AND is_active = TRUE";
+            sql += " ORDER BY start_date DESC, name ASC";
+            return Query(sql, cmd => cmd.Parameters.AddWithValue("@text", $"%{text?.Trim()}%"));
+        }
+
+        /// <summary>
         /// Retorna as promoções ativas e vigentes hoje.
         /// </summary>
         public List<SpecialOffer> GetCurrentSpecialOffers()
@@ -159,13 +171,17 @@ namespace papers_please.src.DAO
         // ------------------------------------------------------------------
 
         /// <summary>
-        /// Retorna os produtos de uma promoção com o percentual de desconto.
+        /// Retorna os produtos de uma promoção com o percentual de desconto,
+        /// o nome e o preço de venda atual de cada produto.
         /// </summary>
         public List<SpecialOfferProduct> GetOfferProducts(int specialOfferId)
         {
-            const string sql = @"SELECT special_offer_id, product_id, discount_percent
-                                FROM special_offer_products
-                                WHERE special_offer_id = @id";
+            const string sql = @"SELECT sop.special_offer_id, sop.product_id, sop.discount_percent,
+                                       p.name AS product_name, p.sale_price
+                                FROM special_offer_products sop
+                                JOIN products p ON p.product_id = sop.product_id
+                                WHERE sop.special_offer_id = @id
+                                ORDER BY p.name";
             var list = new List<SpecialOfferProduct>();
             using (var connection = DBConnection.GetConnection())
             using (var cmd = new MySqlCommand(sql, connection))
@@ -180,7 +196,9 @@ namespace papers_please.src.DAO
                         {
                             SpecialOfferId = reader.GetInt32("special_offer_id"),
                             ProductId = reader.GetInt32("product_id"),
-                            DiscountPercentage = reader.GetDecimal("discount_percent")
+                            DiscountPercentage = reader.GetDecimal("discount_percent"),
+                            ProductName = reader.GetString("product_name"),
+                            ProductSalePrice = reader.GetDecimal("sale_price")
                         });
                     }
                 }

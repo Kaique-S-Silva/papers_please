@@ -46,6 +46,7 @@ namespace papers_please.src.Forms.Cadastros
             lblEndereco = new Label();
             txtEndereco = new TextBox();
             chkAtivo = new CheckBox();
+            btnProdutos = new Button();
             grpDados.SuspendLayout();
             tblCampos.SuspendLayout();
             SuspendLayout();
@@ -80,6 +81,7 @@ namespace papers_please.src.Forms.Cadastros
             tblCampos.Controls.Add(lblEndereco, 0, 4);
             tblCampos.Controls.Add(txtEndereco, 1, 4);
             tblCampos.Controls.Add(chkAtivo, 1, 5);
+            tblCampos.Controls.Add(btnProdutos, 3, 5);
             tblCampos.Dock = DockStyle.Fill;
             tblCampos.Location = new Point(3, 19);
             tblCampos.Name = "tblCampos";
@@ -231,6 +233,16 @@ namespace papers_please.src.Forms.Cadastros
             chkAtivo.Text = "Ativo";
             chkAtivo.UseVisualStyleBackColor = true;
             //
+            // btnProdutos
+            //
+            btnProdutos.Anchor = AnchorStyles.Left;
+            btnProdutos.Name = "btnProdutos";
+            btnProdutos.Size = new Size(90, 28);
+            btnProdutos.TabIndex = 9;
+            btnProdutos.Text = "Produtos...";
+            btnProdutos.UseVisualStyleBackColor = true;
+            btnProdutos.Click += btnProdutos_Click;
+            //
             // FrmFornecedores
             //
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -264,5 +276,6 @@ namespace papers_please.src.Forms.Cadastros
         private Label lblEndereco;
         private TextBox txtEndereco;
         private CheckBox chkAtivo;
+        private Button btnProdutos;
     }
 }

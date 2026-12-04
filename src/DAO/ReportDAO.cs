@@ -182,6 +182,74 @@ namespace papers_please.src.DAO
         }
 
         /// <summary>
+        /// Últimas movimentações de um produto (extrato do estoque), da mais recente para a mais antiga.
+        /// </summary>
+        public DataTable GetProductMovements(int productId, int limit = 200)
+        {
+            const string sql = @"SELECT m.movement_date AS 'Data',
+                                       m.type          AS 'Tipo',
+                                       m.reason        AS 'Motivo',
+                                       m.quantity      AS 'Qtd',
+                                       u.full_name     AS 'Usuário',
+                                       m.sale_id       AS 'Venda',
+                                       m.purchase_order_id AS 'Pedido',
+                                       m.observation   AS 'Observação'
+                                FROM inventory_movements m
+                                JOIN users u ON u.user_id = m.user_id
+                                WHERE m.product_id = @productId
+                                ORDER BY m.movement_date DESC, m.movement_id DESC
+                                LIMIT @limit";
+            return Query(sql, cmd =>
+            {
+                cmd.Parameters.AddWithValue("@productId", productId);
+                cmd.Parameters.AddWithValue("@limit", limit);
+            });
+        }
+
+        /// <summary>
+        /// Pedidos de compra do período (pela data do pedido) com o nome do fornecedor e de quem pediu.
+        /// Com <paramref name="status"/> informado, traz só os pedidos com aquele status.
+        /// </summary>
+        public DataTable GetPurchaseOrders(DateTime startDate, DateTime endDate, string? status = null)
+        {
+            const string sql = @"SELECT po.purchase_order_id AS 'Pedido',
+                                       po.order_date        AS 'Data',
+                                       COALESCE(s.trade_name, s.legal_name) AS 'Fornecedor',
+                                       u.full_name          AS 'Solicitante',
+                                       po.total_value       AS 'Total',
+                                       po.status            AS 'Status',
+                                       po.receive_date      AS 'Recebido em',
+                                       po.observation       AS 'Observação'
+                                FROM purchase_orders po
+                                JOIN suppliers s ON s.supplier_id = po.supplier_id
+                                JOIN users u     ON u.user_id = po.user_id
+                                WHERE po.order_date >= @start AND po.order_date < @end
+                                  AND (@status IS NULL OR po.status = @status)
+                                ORDER BY po.order_date DESC";
+            return Query(sql, cmd =>
+            {
+                AddPeriod(cmd, startDate, endDate);
+                cmd.Parameters.AddWithValue("@status", (object?)status ?? DBNull.Value);
+            });
+        }
+
+        /// <summary>
+        /// Itens de um pedido de compra com o nome do produto.
+        /// </summary>
+        public DataTable GetPurchaseOrderItemsDetail(int purchaseOrderId)
+        {
+            const string sql = @"SELECT p.name         AS 'Produto',
+                                       poi.quantity   AS 'Qtd',
+                                       poi.unit_cost  AS 'Custo unit.',
+                                       poi.subtotal   AS 'Subtotal'
+                                FROM purchase_order_items poi
+                                JOIN products p ON p.product_id = poi.product_id
+                                WHERE poi.purchase_order_id = @id
+                                ORDER BY p.name";
+            return Query(sql, cmd => cmd.Parameters.AddWithValue("@id", purchaseOrderId));
+        }
+
+        /// <summary>
         /// Números do dashboard: vendas de hoje, faturamento do mês, produtos com estoque baixo
         /// e pedidos de compra em aberto. Retorna uma tabela com uma única linha.
         /// </summary>

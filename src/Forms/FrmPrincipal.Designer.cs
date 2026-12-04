@@ -34,13 +34,19 @@
             produtosToolStripMenuItem = new ToolStripMenuItem();
             clientesToolStripMenuItem = new ToolStripMenuItem();
             fornecedoresToolStripMenuItem = new ToolStripMenuItem();
+            promocoesToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             usuáriosToolStripMenuItem = new ToolStripMenuItem();
             vendasToolStripMenuItem = new ToolStripMenuItem();
+            novaVendaToolStripMenuItem = new ToolStripMenuItem();
+            consultarVendasToolStripMenuItem = new ToolStripMenuItem();
             comprasToolStripMenuItem = new ToolStripMenuItem();
+            novoPedidoToolStripMenuItem = new ToolStripMenuItem();
+            consultarPedidosToolStripMenuItem = new ToolStripMenuItem();
             estoqueToolStripMenuItem = new ToolStripMenuItem();
             relatoriosToolStripMenuItem = new ToolStripMenuItem();
             sistemaToolStripMenuItem = new ToolStripMenuItem();
+            sairToolStripMenuItem = new ToolStripMenuItem();
             statusBar = new StatusStrip();
             lblUsuario = new ToolStripStatusLabel();
             lblData = new ToolStripStatusLabel();
@@ -69,7 +75,7 @@
             //
             // cadastrosToolStripMenuItem
             //
-            cadastrosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { categoriasToolStripMenuItem, produtosToolStripMenuItem, clientesToolStripMenuItem, fornecedoresToolStripMenuItem, toolStripSeparator1, usuáriosToolStripMenuItem });
+            cadastrosToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { categoriasToolStripMenuItem, produtosToolStripMenuItem, clientesToolStripMenuItem, fornecedoresToolStripMenuItem, promocoesToolStripMenuItem, toolStripSeparator1, usuáriosToolStripMenuItem });
             cadastrosToolStripMenuItem.Name = "cadastrosToolStripMenuItem";
             cadastrosToolStripMenuItem.Size = new Size(71, 19);
             cadastrosToolStripMenuItem.Text = "&Cadastros";
@@ -102,6 +108,13 @@
             fornecedoresToolStripMenuItem.Text = "Fornecedores";
             fornecedoresToolStripMenuItem.Click += fornecedoresToolStripMenuItem_Click;
             //
+            // promocoesToolStripMenuItem
+            //
+            promocoesToolStripMenuItem.Name = "promocoesToolStripMenuItem";
+            promocoesToolStripMenuItem.Size = new Size(145, 22);
+            promocoesToolStripMenuItem.Text = "Promoções";
+            promocoesToolStripMenuItem.Click += promocoesToolStripMenuItem_Click;
+            //
             // toolStripSeparator1
             //
             toolStripSeparator1.Name = "toolStripSeparator1";
@@ -116,33 +129,74 @@
             //
             // vendasToolStripMenuItem
             //
+            vendasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { novaVendaToolStripMenuItem, consultarVendasToolStripMenuItem });
             vendasToolStripMenuItem.Name = "vendasToolStripMenuItem";
             vendasToolStripMenuItem.Size = new Size(56, 19);
             vendasToolStripMenuItem.Text = "&Vendas";
             //
+            // novaVendaToolStripMenuItem
+            //
+            novaVendaToolStripMenuItem.Name = "novaVendaToolStripMenuItem";
+            novaVendaToolStripMenuItem.ShortcutKeys = Keys.F2;
+            novaVendaToolStripMenuItem.Size = new Size(180, 22);
+            novaVendaToolStripMenuItem.Text = "Nova venda";
+            novaVendaToolStripMenuItem.Click += novaVendaToolStripMenuItem_Click;
+            //
+            // consultarVendasToolStripMenuItem
+            //
+            consultarVendasToolStripMenuItem.Name = "consultarVendasToolStripMenuItem";
+            consultarVendasToolStripMenuItem.Size = new Size(180, 22);
+            consultarVendasToolStripMenuItem.Text = "Consultar vendas";
+            consultarVendasToolStripMenuItem.Click += consultarVendasToolStripMenuItem_Click;
+            //
             // comprasToolStripMenuItem
             //
+            comprasToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { novoPedidoToolStripMenuItem, consultarPedidosToolStripMenuItem });
             comprasToolStripMenuItem.Name = "comprasToolStripMenuItem";
             comprasToolStripMenuItem.Size = new Size(67, 19);
             comprasToolStripMenuItem.Text = "C&ompras";
+            //
+            // novoPedidoToolStripMenuItem
+            //
+            novoPedidoToolStripMenuItem.Name = "novoPedidoToolStripMenuItem";
+            novoPedidoToolStripMenuItem.Size = new Size(180, 22);
+            novoPedidoToolStripMenuItem.Text = "Novo pedido";
+            novoPedidoToolStripMenuItem.Click += novoPedidoToolStripMenuItem_Click;
+            //
+            // consultarPedidosToolStripMenuItem
+            //
+            consultarPedidosToolStripMenuItem.Name = "consultarPedidosToolStripMenuItem";
+            consultarPedidosToolStripMenuItem.Size = new Size(180, 22);
+            consultarPedidosToolStripMenuItem.Text = "Consultar pedidos";
+            consultarPedidosToolStripMenuItem.Click += consultarPedidosToolStripMenuItem_Click;
             //
             // estoqueToolStripMenuItem
             //
             estoqueToolStripMenuItem.Name = "estoqueToolStripMenuItem";
             estoqueToolStripMenuItem.Size = new Size(61, 19);
             estoqueToolStripMenuItem.Text = "&Estoque";
+            estoqueToolStripMenuItem.Click += estoqueToolStripMenuItem_Click;
             //
             // relatoriosToolStripMenuItem
             //
             relatoriosToolStripMenuItem.Name = "relatoriosToolStripMenuItem";
             relatoriosToolStripMenuItem.Size = new Size(71, 19);
             relatoriosToolStripMenuItem.Text = "&Relatórios";
+            relatoriosToolStripMenuItem.Click += relatoriosToolStripMenuItem_Click;
             //
             // sistemaToolStripMenuItem
             //
+            sistemaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { sairToolStripMenuItem });
             sistemaToolStripMenuItem.Name = "sistemaToolStripMenuItem";
             sistemaToolStripMenuItem.Size = new Size(60, 19);
             sistemaToolStripMenuItem.Text = "&Sistema";
+            //
+            // sairToolStripMenuItem
+            //
+            sairToolStripMenuItem.Name = "sairToolStripMenuItem";
+            sairToolStripMenuItem.Size = new Size(180, 22);
+            sairToolStripMenuItem.Text = "Sair";
+            sairToolStripMenuItem.Click += sairToolStripMenuItem_Click;
             //
             // statusBar
             //
@@ -286,6 +340,7 @@
         private ToolStripMenuItem produtosToolStripMenuItem;
         private ToolStripMenuItem clientesToolStripMenuItem;
         private ToolStripMenuItem fornecedoresToolStripMenuItem;
+        private ToolStripMenuItem promocoesToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator1;
         private ToolStripMenuItem usuáriosToolStripMenuItem;
         private ToolStripMenuItem vendasToolStripMenuItem;
@@ -293,6 +348,11 @@
         private ToolStripMenuItem estoqueToolStripMenuItem;
         private ToolStripMenuItem relatoriosToolStripMenuItem;
         private ToolStripMenuItem sistemaToolStripMenuItem;
+        private ToolStripMenuItem novaVendaToolStripMenuItem;
+        private ToolStripMenuItem consultarVendasToolStripMenuItem;
+        private ToolStripMenuItem novoPedidoToolStripMenuItem;
+        private ToolStripMenuItem consultarPedidosToolStripMenuItem;
+        private ToolStripMenuItem sairToolStripMenuItem;
         private StatusStrip statusBar;
         private ToolStripStatusLabel lblUsuario;
         private ToolStripStatusLabel lblData;

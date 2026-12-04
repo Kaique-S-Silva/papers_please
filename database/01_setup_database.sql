@@ -232,5 +232,5 @@ CREATE TABLE IF NOT EXISTS inventory_movements (
 
 -- Criação de usuário para uso do projeto.
 -- Nunca libere a senha root para o projeto, crie um usuário específico para o mesmo, como no caso abaixo
-CREATE USER 'papelaria'@'localhost' IDENTIFIED BY '1234';
+CREATE USER IF NOT EXISTS 'papelaria'@'localhost' IDENTIFIED BY '1234';
 GRANT ALL PRIVILEGES ON papers_please.* TO 'papelaria'@'localhost';

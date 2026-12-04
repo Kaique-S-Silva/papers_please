@@ -2,6 +2,10 @@
 using papers_please.src.DAO;
 using papers_please.src.Model;
 using papers_please.src.Forms.Cadastros;
+using papers_please.src.Forms.Compras;
+using papers_please.src.Forms.Estoque;
+using papers_please.src.Forms.Relatorios;
+using papers_please.src.Forms.Vendas;
 using papers_please.src.Util;
 
 namespace papers_please.src.Forms
@@ -19,8 +23,14 @@ namespace papers_please.src.Forms
             lblUsuario.Text = $"Usuário: {user.FullName} ({user.Role})";
             lblData.Text = $"Data: {DateTime.Now.ToString("dd/MM/yyyy")}";
 
-            // Só o administrador gerencia usuários.
-            usuáriosToolStripMenuItem.Visible = user.Role == UserRole.ADMIN;
+            // Cada perfil vê só os menus do seu trabalho; o administrador vê tudo.
+            bool admin = user.Role == UserRole.ADMIN;
+            usuáriosToolStripMenuItem.Visible = admin;
+            promocoesToolStripMenuItem.Visible = admin;   // promoção mexe no preço de venda
+            vendasToolStripMenuItem.Visible = admin || user.Role == UserRole.SALESPERSON;
+            comprasToolStripMenuItem.Visible = admin || user.Role == UserRole.STOCK_CLERK;
+            estoqueToolStripMenuItem.Visible = admin || user.Role == UserRole.STOCK_CLERK;
+            relatoriosToolStripMenuItem.Visible = admin;
         }
 
         private void FrmPrincipal_Activated(object sender, EventArgs e)
@@ -83,5 +93,21 @@ namespace papers_please.src.Forms
         private void fornecedoresToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmFornecedores>();
 
         private void usuariosToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmUsuarios>();
+
+        private void promocoesToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmPromocoes>();
+
+        private void novaVendaToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmVenda>();
+
+        private void consultarVendasToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmConsultaVendas>();
+
+        private void novoPedidoToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmPedidoCompra>();
+
+        private void consultarPedidosToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmConsultaPedidos>();
+
+        private void estoqueToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmEstoque>();
+
+        private void relatoriosToolStripMenuItem_Click(object sender, EventArgs e) => AbrirTela<FrmRelatorios>();
+
+        private void sairToolStripMenuItem_Click(object sender, EventArgs e) => Close();
     }
 }
